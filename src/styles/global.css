@@ -1,0 +1,638 @@
+/* ==========================================================================
+   1. Theme Variables & Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Minimalist Dark-Mode Baseline */
+  --color-bg: #0b0d10;
+  --color-surface: #13161c;
+  --color-surface-subtle: #191e26;
+  --color-header-bg: rgba(11, 13, 16, 0.84);
+  --color-border: #232833;
+  --color-border-strong: #363f52;
+
+  /* Text Colors (WCAG AA+ on dark surfaces) */
+  --color-text: #eef1f6;
+  --color-text-muted: #9aa3b2;
+  --color-text-subtle: #7f899a;
+
+  /* Understated Accent Token */
+  --color-accent: #7aa2f7;
+  --color-accent-hover: #9ab8fa;
+  --color-accent-contrast: #0b0d10;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-h1: clamp(2.125rem, 1.65rem + 2.4vw, 3.25rem);
+
+  --leading-tight: 1.2;
+  --leading-base: 1.6;
+  --measure: 65ch;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Layout & Rhythm */
+  --container-max: 1080px;
+  --container-px: clamp(1rem, 4vw, 2rem);
+  --section-py: clamp(3.5rem, 7vw, 5.25rem);
+  --header-offset: 5rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* ==========================================================================
+   2. Base Reset & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Clean stacking context so a fixed background layer can sit at z-index: 0 later */
+.portfolio-app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.portfolio-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  background: transparent;
+}
+
+/* ==========================================================================
+   3. Shared Container, Section Rhythm & Typography Hierarchy
+   ========================================================================== */
+
+.header-inner,
+.hero-inner,
+.projects-inner,
+.skills-inner,
+.about-inner,
+.footer-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+.hero-section,
+.projects-section,
+.skills-section,
+.about-section {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  padding-block: var(--section-py);
+  scroll-margin-top: var(--header-offset);
+}
+
+.section-heading {
+  font-size: var(--text-h2);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+/* ==========================================================================
+   4. Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-4);
+}
+
+.header-brand {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
+}
+
+.header-brand:hover {
+  color: var(--color-accent);
+}
+
+.primary-nav {
+  margin-inline-start: auto;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  padding-block: var(--space-1);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.header-resume-link {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.header-resume-link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-cta-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.header-cta-link:hover {
+  color: var(--color-accent-contrast);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ==========================================================================
+   5. Hero Section
+   ========================================================================== */
+
+.hero-section {
+  padding-block: clamp(4.5rem, 11vw, 7.5rem);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.hero-name {
+  font-size: var(--text-h1);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.hero-role {
+  font-size: clamp(1.125rem, 1rem + 0.65vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.hero-value-proposition {
+  max-width: var(--measure);
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.hero-primary-cta,
+.hero-resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+
+.hero-primary-cta {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+.hero-primary-cta:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+}
+
+.hero-resume-link {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.hero-resume-link:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   6. Selected Projects Section
+   ========================================================================== */
+
+.projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.project-title {
+  font-size: var(--text-h3);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.project-detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.project-detail strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.project-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-stack-list,
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-stack-item,
+.skill-item {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.55rem;
+}
+
+.project-links {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.project-live-link,
+.project-repo-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.project-live-link:hover,
+.project-repo-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. Skills & Technologies Section
+   ========================================================================== */
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.skill-group-heading {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   8. About Me Section
+   ========================================================================== */
+
+.about-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.about-inner .section-heading {
+  margin-bottom: 0;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about-paragraph {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.about-highlights-heading {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.about-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.about-highlight-item {
+  line-height: var(--leading-base);
+}
+
+@media (min-width: 768px) {
+  .about-inner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: var(--space-10);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .about-inner .section-heading {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   9. Contact & Footer
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--section-py);
+  padding-bottom: var(--space-8);
+  scroll-margin-top: var(--header-offset);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  background: transparent;
+}
+
+.contact-section .section-heading {
+  margin-bottom: 0;
+}
+
+.contact-cta-message {
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+.contact-email {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-email-link {
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
+}
+
+.contact-email-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-2);
+}
+
+.social-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-link,
+.footer-resume-link {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-underline-offset: 4px;
+}
+
+.social-link:hover,
+.footer-resume-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.copyright {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* ==========================================================================
+   10. Small Viewport Refinements (down to 320px)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .primary-nav {
+    margin-inline-start: 0;
+    width: 100%;
+    order: 3;
+  }
+
+  .header-actions {
+    gap: var(--space-3);
+  }
+}
