@@ -1,10 +1,3 @@
-/**
- * Portfolio Data Configuration
- * ----------------------------
- * Single source of truth for all content rendered across the portfolio.
- * Replace the sample placeholder values below with your own personal details,
- * projects, skills, bio, and links. No UI component contains hardcoded text.
- */
 
 // ---------------------------------------------------------------------------
 // Type Definitions
@@ -54,21 +47,39 @@ export interface HeroData {
   primaryCta: NavLinkItem;
   /** Label for the resume download link in the hero */
   resumeCtaLabel: string;
+  /** Optional path or URL to your portrait image (place image inside /public) */
+  portraitUrl?: string;
+  /** Accessible alt text for the portrait image */
+  portraitAlt?: string;
 }
+
+export type ProjectType = 'Solo' | 'Team' | 'Individual' | '';
 
 export interface ProjectItem {
   /** Unique identifier used as React list key and optional anchor hook */
   id: string;
   /** Display title of the project */
   title: string;
-  /** Short description of the problem this project solved */
-  problem: string;
-  /** Short description of your solution, including your specific role */
+  /** Optional year or date range (e.g., "2026" or "2025 – 2026") */
+  date?: string;
+  /** Whether the project was built solo or as part of a team */
+  projectType: ProjectType;
+  /** Optional team size; rendered only when projectType === 'Team' */
+  teamSize?: number | string;
+  /** Your specific role on the project */
+  role: string;
+  /** Optional short description of the problem this project solved */
+  problem?: string;
+  /** Short description of your solution */
   solution: string;
   /** List of technologies, frameworks, and tools used */
   stack: string[];
-  /** Short, measurable result or impact achieved */
-  outcome: string;
+  /** Optional short, measurable result or impact achieved */
+  outcome?: string;
+  /** Optional high-level project description */
+  description?: string;
+  /** Optional point-by-point project description (array of points or a single string) */
+  descriptionPoints?: string[] | string;
   /** Optional live deployment URL (omit or leave empty to hide the link) */
   liveUrl?: string;
   /** Optional source code repository URL (omit or leave empty to hide the link) */
@@ -82,6 +93,10 @@ export interface ProjectsSectionData {
   heading: string;
   /** Labels for each structured field inside a project article */
   labels: {
+    role: string;
+    teamSizeUnit: string;
+    description: string;
+    descriptionPoints: string;
     problem: string;
     solution: string;
     stack: string;
@@ -111,6 +126,15 @@ export interface SkillsSectionData {
   categories: SkillCategory[];
 }
 
+export interface ReferenceLink {
+  /** Short organization or community name */
+  label: string;
+  /** Full name or description */
+  fullName: string;
+  /** External link URL */
+  url: string;
+}
+
 export interface AboutSectionData {
   /** Anchor ID for the about section */
   id: string;
@@ -122,6 +146,10 @@ export interface AboutSectionData {
   highlightsHeading?: string;
   /** Optional list of personal highlights, values, or interests */
   highlights?: string[];
+  /** Optional heading for the organizations & communities references */
+  referencesHeading?: string;
+  /** Optional list of organization/community reference links */
+  references?: ReferenceLink[];
 }
 
 export interface SocialLinkItem {
@@ -156,12 +184,12 @@ export interface ContactFooterData {
 
 /** Core identity, contact email, and resume metadata */
 export const siteMeta: SiteMeta = {
-  pageTitle: 'Alex Rivera — Full-Stack Software Engineer',
-  fullName: 'Alex Rivera',
-  role: 'Full-Stack Software Engineer',
+  pageTitle: 'Pathindu Danadinu',
+  fullName: 'Pathindu Danadinu',
+  role: 'Computer Science Undergraduate - University of Kelaniya',
   resumeUrl: '/resume.pdf',
-  resumeFileName: 'Alex-Rivera-Resume.pdf',
-  email: 'alex.rivera@example.com',
+  resumeFileName: 'Pathindu-Danadinu-Resume.pdf',
+  email: 'pathindu01@gmail.com',
 };
 
 /** Header brand link, section anchors, and header action links */
@@ -174,7 +202,7 @@ export const navigationData: NavigationData = {
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
-  resumeLabel: 'Resume (PDF)',
+  resumeLabel: 'Resume',
   cta: {
     label: 'Get In Touch',
     href: '#contact',
@@ -185,12 +213,14 @@ export const navigationData: NavigationData = {
 export const heroData: HeroData = {
   id: 'hero',
   valueProposition:
-    'I build reliable, maintainable web applications and developer tools with TypeScript, React, and scalable backend services. Focused on clean architecture, measurable performance, and shipping products users depend on.',
+    'Computer Science undergraduate specializing in AI, building full-stack web applications, desktop software, and intelligent tools with Python, Java, C#, and React. Focused on clean architecture, practical problem-solving, and shipping reliable systems.',
   primaryCta: {
     label: 'Get In Touch',
     href: '#contact',
   },
   resumeCtaLabel: 'Download Resume',
+  portraitUrl: '/Pathindu_Portrait.jpg',
+  portraitAlt: 'Portrait of Pathindu Danadinu',
 };
 
 /** Selected projects section heading, field labels, and sample project entries */
@@ -198,6 +228,10 @@ export const projectsSectionData: ProjectsSectionData = {
   id: 'projects',
   heading: 'Selected Projects',
   labels: {
+    role: 'Role',
+    teamSizeUnit: 'members',
+    description: 'Overview',
+    descriptionPoints: 'Key Highlights',
     problem: 'The Problem',
     solution: 'The Solution',
     stack: 'The Stack',
@@ -207,54 +241,123 @@ export const projectsSectionData: ProjectsSectionData = {
   },
   items: [
     {
-      id: 'pulseboard-analytics',
-      title: 'PulseBoard — Real-Time Operations Dashboard',
+      id: 'voxvision',
+      title: 'VoxVision — Smart Cash & Document Reader',
+      date: '2026',
+      projectType: 'Team',
+      teamSize: 4,
+      role: 'Backend Developer',
       problem:
-        'Support and engineering teams lacked a unified view of service incidents, leading to delayed triage across multiple monitoring tools.',
+        'People with visual impairments face barriers when reading printed documents or identifying banknotes independently.',
       solution:
-        'As Lead Frontend Engineer, I designed and built a real-time incident dashboard powered by WebSockets, structured alert filtering, and role-based views.',
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'WebSockets', 'Docker'],
+        'Built the FastAPI backend that processes uploaded and camera-captured images through the Google Gemini API for document and currency recognition, then converts the results into spoken audio.',
+      stack: [
+        'Python',
+        'FastAPI',
+        'Google Gemini API',
+        'Google Cloud TTS',
+        'React',
+        'JavaScript',
+      ],
       outcome:
-        'Reduced mean time to acknowledge (MTTA) critical incidents by 38% across a 40-person engineering team.',
-      liveUrl: 'https://pulseboard.example.com',
-      repoUrl: 'https://github.com/example/pulseboard',
+        'Deployed a live assistive web app supporting bilingual English and Sinhala audio playback.',
+      description: '',
+      descriptionPoints: [
+        'Designed FastAPI endpoints to process uploaded and device-captured images.',
+        'Integrated Google Gemini API to extract document text and identify banknote values.',
+        'Formatted responses for spoken playback in English and Sinhala via Google Cloud Text-to-Speech (MP3).',
+      ],
+      liveUrl: 'https://voxvision-asea.onrender.com/',
+      repoUrl: 'https://github.com/VoxVision-Team/VoxVision',
     },
     {
-      id: 'ledgerflow-api',
-      title: 'LedgerFlow — Automated Invoice & Billing Engine',
+      id: 'focus-track',
+      title: 'Focus Track',
+      date: '2025',
+      projectType: 'Team',
+      teamSize: 6,
+      role: 'Team Lead',
       problem:
-        'Small SaaS teams spent hours each month reconciling subscription usage, failed payments, and manual PDF invoices.',
+        'Users need a lightweight way to monitor and analyze how much time they spend across desktop applications.',
       solution:
-        'As Full-Stack Developer, I architected an idempotent webhook processing pipeline and self-serve billing portal with automated retry logic and audit trails.',
-      stack: ['TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Stripe API', 'React'],
-      outcome:
-        'Automated 95% of monthly billing operations and recovered 14% of previously failed recurring payments.',
-      liveUrl: 'https://ledgerflow.example.com',
-      repoUrl: 'https://github.com/example/ledgerflow',
+        'Led a 6-person team to build a Windows desktop productivity tracker that monitors active applications, logs sessions to SQLite, and visualizes focus analytics.',
+      stack: [
+        'C#',
+        '.NET 10',
+        'Windows Forms',
+        'SQLite',
+        'Entity Framework Core',
+        'GDI+',
+      ],
+      descriptionPoints: [
+        'Tracks active windows in the background using Windows WinAPI calls.',
+        'Stores session history in SQLite through Entity Framework Core.',
+        'Renders custom GDI+ dashboards and charts with CSV and PDF report exports.',
+        'Supports app categories, daily limits, historical filtering, and system-tray notifications.',
+      ],
+      repoUrl: 'https://github.com/Pathindu/FocusTrack',
     },
     {
-      id: 'docsmith-cli',
-      title: 'DocSmith — Open-Source API Documentation Generator',
-      problem:
-        'Internal API documentation frequently drifted out of sync with production TypeScript schemas and OpenAPI specs.',
-      solution:
-        'As Creator and Maintainer, I built a zero-config CLI that parses OpenAPI 3.1 specifications and generates static, searchable reference pages during CI builds.',
-      stack: ['TypeScript', 'Node.js', 'Vite', 'OpenAPI', 'GitHub Actions'],
-      outcome:
-        'Adopted by 120+ repositories with over 4,500 monthly npm downloads and zero manual doc updates required.',
-      repoUrl: 'https://github.com/example/docsmith-cli',
+      id: 'nextgen-social-media-platform',
+      title: 'NextGen Social Media Platform',
+      date: '2025',
+      projectType: 'Team',
+      teamSize: 6,
+      role: 'Fullstack Developer',
+      description:
+        'A Spring Boot social platform for creative users to publish privacy-controlled content, manage friendships, and receive activity notifications.',
+      solution: '',
+      stack: [
+        'Java',
+        'Spring Boot',
+        'Spring Security',
+        'Spring Data JPA',
+        'Thymeleaf',
+        'MySQL',
+      ],
+      descriptionPoints: [
+        'Implemented registration, login, credential hashing, and authorization.',
+        'Built public, friends-only, and private post visibility controls.',
+        'Added AJAX-powered likes, comments, and interactive feeds.',
+        'Developed friend requests, feed filtering and sorting, user profiles, and notifications.',
+      ],
+      repoUrl: 'https://github.com/HIRUSHAN0831/NextGen-Social-Media-Platform',
     },
     {
-      id: 'routeopt-logistics',
-      title: 'RouteOpt — Delivery Dispatch Planner',
+      id: 'faculty-management-system',
+      title: 'Faculty Management System',
+      date: '2025',
+      projectType: 'Team',
+      teamSize: 6,
+      role: 'Fullstack Developer',
       problem:
-        'Regional dispatchers planned multi-stop delivery routes manually in spreadsheets, causing high fuel costs and missed delivery windows.',
+        'Academic records—including students, lecturers, courses, enrollments, grades, and timetables—needed a centralized management system.',
       solution:
-        'As Backend & Integration Engineer, I implemented a constraint-based route optimization service and an interactive dispatch schedule view for operations staff.',
-      stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
-      outcome:
-        'Cut daily route planning time from 2 hours to under 10 minutes and lowered average delivery mileage by 19%.',
-      liveUrl: 'https://routeopt.example.com',
+        'Built a role-based Java Swing desktop application backed by Azure MySQL, providing tailored dashboards for administrators, lecturers, and students.',
+      stack: ['Java', 'Java Swing', 'JDBC', 'Azure MySQL'],
+      descriptionPoints: [
+        'Structured the codebase with MVC and DAO patterns and role-specific Admin, Lecturer, and Student dashboards.',
+        'Implemented CRUD operations for academic records, course enrollments, grades, and timetable images.',
+        'Designed relational schemas and MySQL triggers to automatically maintain department staff and degree student counts.',
+      ],
+      repoUrl: 'https://github.com/FMS-Group05/faculty-management-system',
+    },
+    {
+      id: 'algorithm-visualizer',
+      title: 'Algorithm Visualizer',
+      date: '2025',
+      projectType: 'Solo',
+      role: '',
+      solution: '',
+      description:
+        'A Windows Forms desktop application that animates sorting and pathfinding algorithms step by step using custom GDI+ rendering.',
+      stack: ['C#', '.NET', 'Windows Forms', 'GDI+'],
+      descriptionPoints: [
+        "Visualizes Quick Sort, Insertion Sort, and Dijkstra's pathfinding algorithm.",
+        'Provides interactive controls for start/end nodes, custom walls, and random obstacles.',
+        'Supports adjustable array sizes, grid dimensions, and animation speeds.',
+      ],
+      repoUrl: 'https://github.com/Pathindu/AlgorithmVisualizer',
     },
   ],
 };
@@ -267,26 +370,55 @@ export const skillsSectionData: SkillsSectionData = {
     {
       id: 'frontend',
       category: 'Frontend',
-      skills: ['TypeScript', 'JavaScript (ES2022+)', 'React', 'HTML5', 'CSS3', 'Vite'],
+      skills: [
+        'TypeScript',
+        'JavaScript',
+        'React',
+        'Next.js',
+        'Vite',
+        'Thymeleaf',
+        'HTML5',
+        'CSS3',
+      ],
     },
     {
       id: 'backend-databases',
       category: 'Backend & Databases',
-      skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'REST APIs'],
+      skills: [
+        'Python',
+        'FastAPI',
+        'Java',
+        'Spring Boot',
+        'C# / .NET',
+        'Node.js',
+        'MySQL',
+        'SQLite',
+        'REST APIs',
+      ],
     },
     {
       id: 'tools-devops',
       category: 'Tools & DevOps',
-      skills: ['Git', 'GitHub Actions', 'Docker', 'Linux', 'CI/CD', 'Vitest'],
+      skills: [
+        'Git',
+        'GitHub',
+        'Docker',
+        'Linux',
+        'Azure MySQL',
+        'GitHub Pages',
+        'Figma',
+      ],
     },
     {
       id: 'other-specialties',
-      category: 'Other Specialties',
+      category: 'AI & Other Specialties',
       skills: [
-        'System Architecture',
-        'Web Accessibility (WCAG)',
-        'Performance Optimization',
-        'Technical Documentation',
+        'Google Gemini API',
+        'Google Cloud TTS',
+        'Local LLMs (Ollama)',
+        'Natural Language Processing',
+        'Desktop UI (WinForms & Swing)',
+        '3D Modeling (Blender, Fusion 360)',
       ],
     },
   ],
@@ -297,15 +429,43 @@ export const aboutSectionData: AboutSectionData = {
   id: 'about',
   heading: 'About Me',
   paragraphs: [
-    'I am a software engineer who enjoys turning ambiguous product requirements into clear, durable software. Over the past several years, I have worked across the stack—from accessible React interfaces to resilient backend APIs and automated deployment pipelines.',
-    'I care deeply about maintainability, thoughtful data modeling, and pragmatic engineering tradeoffs. Whether collaborating with a cross-functional product team or contributing to open-source tooling, I aim to leave every codebase easier to understand than I found it.',
+    'I am a Computer Science undergraduate at the University of Kelaniya specializing in Artificial Intelligence. I enjoy building practical, end-to-end software across web, desktop, and AI—from assistive FastAPI and React applications to low-level Windows utilities and database-driven systems.',
+    'I take a hands-on, fundamentals-first approach to engineering. Whether leading a project team, contributing to university software systems, or experimenting with new tools on my own, I focus on clean architecture, maintainable code, and solving real problems rather than overcomplicating them.',
   ],
   highlightsHeading: 'Highlights & Interests',
   highlights: [
-    'Contributing to open-source developer tooling and TypeScript ecosystems',
-    'Writing technical deep-dives on web architecture and performance',
-    'Mentoring junior engineers through code reviews and pair programming',
-    'Exploring distributed systems, developer ergonomics, and coffee brewing',
+    'Contributed to the Research Grant Management System (RGMS) under FCT Technologies at the University of Kelaniya',
+    'Active in university tech communities CSSA, FOSS Community, IEEE CS including organizing LAUNCH’26',
+    'Experimenting with local LLMs (Ollama), autonomous AI workflows, and Linux environments',
+    'Designing custom 3D models in Blender and 3D-printing functional parts and hardware enclosures',
+  ],
+  referencesHeading: 'Organizations & Communities',
+  references: [
+    {
+      label: 'FCT Technologies',
+      fullName: 'Faculty of Computing & Technology Developer Club',
+      url: 'https://www.linkedin.com/company/fct-technologies-university-of-kelaniya/', // update if FCT Technologies has a dedicated page
+    },
+    {
+      label: 'CSSA',
+      fullName: 'Computer Science Students’ Association — UoK',
+      url: 'https://cssa.lk', // fallback: https://fct.kln.ac.lk/clubs-associations/cssa
+    },
+    {
+      label: 'FOSS Community',
+      fullName: 'Free & Open Source Software — UoK',
+      url: 'https://fossuok.org/',
+    },
+    {
+      label: 'IEEE CS UoK',
+      fullName: 'IEEE Computer Society Student Branch Chapter',
+      url: 'https://fct.kln.ac.lk/clubs-associations/ieee-cs-chapter',
+    },
+    {
+      label: 'LAUNCH’26',
+      fullName: 'LAUNCH’26',
+      url: 'https://www.launch26.space/',
+    },
   ],
 };
 
@@ -314,13 +474,12 @@ export const contactFooterData: ContactFooterData = {
   id: 'contact',
   heading: 'Get In Touch',
   ctaMessage:
-    'Interested in working together, discussing a role, or talking through a technical problem? Feel free to reach out directly by email or connect on any of the platforms below.',
+    'Open to software engineering and AI internships, project collaborations, and new opportunities. Whether you have a role in mind or just want to talk tech, feel free to send an email or connect below.',
   emailLabel: 'Email',
   socialLinksAriaLabel: 'Professional and social links',
   socialLinks: [
-    { label: 'GitHub', url: 'https://github.com/example' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/example' },
-    { label: 'X / Twitter', url: 'https://x.com/example' },
+    { label: 'GitHub', url: 'https://github.com/Pathindu' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/pathindu-de-silva-246029266/' },
   ],
   resumeLabel: 'Download Resume (PDF)',
   copyrightSuffix: 'All rights reserved.',

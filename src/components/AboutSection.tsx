@@ -6,6 +6,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ about }: AboutSectionProps) {
   const hasHighlights = Boolean(about.highlights && about.highlights.length > 0);
+  const hasReferences = Boolean(about.references && about.references.length > 0);
 
   return (
     <section
@@ -38,6 +39,42 @@ export function AboutSection({ about }: AboutSectionProps) {
               {about.highlights!.map((item) => (
                 <li key={item} className="about-highlight-item">
                   {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {hasReferences && (
+          <div className="about-references">
+            {about.referencesHeading && (
+              <h3 className="about-references-heading">
+                {about.referencesHeading}
+              </h3>
+            )}
+            <ul className="about-references-list">
+              {about.references!.map((ref) => (
+                <li key={ref.label} className="about-reference-item">
+                  <a
+                    href={ref.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-reference-link"
+                    aria-label={`${ref.label} — ${ref.fullName} (opens in new tab)`}
+                  >
+                    <span className="about-reference-text">
+                      <span className="about-reference-label">{ref.label}</span>
+                      <span className="about-reference-fullname">
+                        {ref.fullName}
+                      </span>
+                    </span>
+                    <span
+                      className="about-reference-arrow"
+                      aria-hidden="true"
+                    >
+                      ↗
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
