@@ -133,6 +133,12 @@ export interface ReferenceLink {
   fullName: string;
   /** External link URL */
   url: string;
+  /** Optional short description revealed when hovering the reference card */
+  description?: string;
+  /** Optional path or URL to an event/moment background photo (place files inside /public) */
+  imageUrl?: string;
+  /** Optional accessible description for the background image */
+  imageAlt?: string;
 }
 
 export interface AboutSectionData {
@@ -459,32 +465,52 @@ export const aboutSectionData: AboutSectionData = {
     'Experimenting with local LLMs (Ollama), autonomous AI workflows, and Linux environments',
     'Designing custom 3D models in Blender and 3D-printing functional parts and hardware enclosures',
   ],
-  referencesHeading: 'Organizations & Communities',
+  referencesHeading: 'Find more about...',
   references: [
     {
       label: 'FCT Technologies',
       fullName: 'Faculty of Computing & Technology Developer Club',
       url: 'https://www.linkedin.com/company/fct-technologies-university-of-kelaniya/', // update if FCT Technologies has a dedicated page
+      description:
+        'What is FCT Technologies, the software development unit under IICFCT, provides undergraduates with valuable opportunities to gain hands-on experience through real-world industry projects.',
+      imageUrl: '/FCTT.JPG', // replace with an event/moment photo in /public
+      imageAlt: 'FCT Technologies moment',
     },
     {
       label: 'CSSA',
       fullName: 'Computer Science Students’ Association — UoK',
       url: 'https://cssa.lk', // fallback: https://fct.kln.ac.lk/clubs-associations/cssa
+      description:
+        'Active member supporting student-led workshops, technical sessions, and collaborative initiatives within the Computer Science community.',
+      imageUrl: '/reference-placeholder.svg', // replace with an event/moment photo in /public
+      imageAlt: 'CSSA University of Kelaniya event moment',
     },
     {
       label: 'FOSS Community',
       fullName: 'Free & Open Source Software — UoK',
       url: 'https://fossuok.org/',
+      description:
+        "Imagine a world where code is shared freely, not locked away. That’s the essence of Open Source Software (FOSS), a community where developers build, learn, and innovate together by sharing knowledge and creations. And here at the University of Kelaniya, we're building our own FOSS haven – a vibrant community of tech enthusiasts. Whether you're a coding whiz or a curious beginner, there's a place for you.",
+      imageUrl: '/foss.png', // replace with an event/moment photo in /public
+      imageAlt: 'FOSS Community University of Kelaniya event moment',
     },
     {
       label: 'IEEE CS UoK',
       fullName: 'IEEE Computer Society Student Branch Chapter',
       url: 'https://fct.kln.ac.lk/clubs-associations/ieee-cs-chapter',
+      description:
+        'IEEE Computer Society is a professional society of the Institute of Electrical and Electronics Engineers. Its purpose and scope is "to advance the theory, practice, and application of computer and information processing science and technology" and the "professional standing of its members."',
+      imageUrl: '/IEEE.jpg', // replace with an event/moment photo in /public
+      imageAlt: 'IEEE CS UoK event moment',
     },
     {
       label: 'LAUNCH’26',
       fullName: 'LAUNCH’26',
       url: 'https://www.launch26.space/',
+      description:
+        "Organized by the IEEE Computer Society Student Chapter of the University of Kelaniya, LAUNCH'26 brings undergraduates together to build practical, technology-driven solutions for real industry challenges.",
+      imageUrl: '/Launch26.png', // replace with an event/moment photo in /public
+      imageAlt: 'LAUNCH’26 event moment',
     },
   ],
 };

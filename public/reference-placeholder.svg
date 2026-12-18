@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d1a" />
+      <stop offset="50%" stop-color="#14132b" />
+      <stop offset="100%" stop-color="#081420" />
+    </linearGradient>
+    <radialGradient id="glow-violet" cx="25%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="80%" cy="68%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-flare" cx="55%" cy="22%" r="35%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.09" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+  <rect width="800" height="450" fill="url(#grid)" />
+  <rect width="800" height="450" fill="url(#glow-violet)" />
+  <rect width="800" height="450" fill="url(#glow-cyan)" />
+  <rect width="800" height="450" fill="url(#glow-flare)" />
+
+  <!-- Subtle bokeh & stage-light arcs to evoke an event/moment photo -->
+  <circle cx="170" cy="140" r="68" fill="#7c3aed" fill-opacity="0.12" />
+  <circle cx="640" cy="120" r="90" fill="#06b6d4" fill-opacity="0.1" />
+  <circle cx="460" cy="110" r="36" fill="#f59e0b" fill-opacity="0.14" />
+  <circle cx="520" cy="165" r="18" fill="#f8fafc" fill-opacity="0.1" />
+  <circle cx="265" cy="195" r="22" fill="#06b6d4" fill-opacity="0.14" />
+
+  <!-- Abstract horizon silhouette -->
+  <path
+    d="M0 350 Q 180 295 360 330 T 800 305 L 800 450 L 0 450 Z"
+    fill="#06070d"
+    fill-opacity="0.55"
+  />
+  <path
+    d="M0 385 Q 240 340 480 370 T 800 350 L 800 450 L 0 450 Z"
+    fill="#06070d"
+    fill-opacity="0.72"
+  />
+</svg>
