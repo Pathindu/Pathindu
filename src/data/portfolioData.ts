@@ -245,7 +245,7 @@ export const projectsSectionData: ProjectsSectionData = {
       title: 'VoxVision — Smart Cash & Document Reader',
       date: '2026',
       projectType: 'Team',
-      teamSize: 4,
+      teamSize: 6,
       role: 'Backend Developer',
       problem:
         'People with visual impairments face barriers when reading printed documents or identifying banknotes independently.',
@@ -268,7 +268,7 @@ export const projectsSectionData: ProjectsSectionData = {
         'Formatted responses for spoken playback in English and Sinhala via Google Cloud Text-to-Speech (MP3).',
       ],
       liveUrl: 'https://voxvision-asea.onrender.com/',
-      repoUrl: 'https://github.com/VoxVision-Team/VoxVision',
+      // repoUrl: 'https://github.com/VoxVision-Team/VoxVision',
     },
     {
       id: 'focus-track',
@@ -323,7 +323,7 @@ export const projectsSectionData: ProjectsSectionData = {
       ],
       repoUrl: 'https://github.com/HIRUSHAN0831/NextGen-Social-Media-Platform',
     },
-    {
+    /* {
       id: 'faculty-management-system',
       title: 'Faculty Management System',
       date: '2025',
@@ -341,6 +341,24 @@ export const projectsSectionData: ProjectsSectionData = {
         'Designed relational schemas and MySQL triggers to automatically maintain department staff and degree student counts.',
       ],
       repoUrl: 'https://github.com/FMS-Group05/faculty-management-system',
+    }, */
+    {
+      id: 'socket-programming',
+      title: 'Socket Programming Chat Application',
+      date: '2025',
+      projectType: 'Solo',
+      role: '',
+      solution: '',
+      description:
+        'A multi-client Python desktop chat application with a Tkinter GUI supporting concurrent messaging over both TCP and UDP protocols.',
+      stack: ['Python', 'TCP/UDP Sockets', 'Multithreading', 'Tkinter'],
+      descriptionPoints: [
+        'Built separate multithreaded client and server applications to handle concurrent TCP and UDP connections.',
+        'Implemented fixed-length message headers to reliably frame and receive complete UTF-8 payloads.',
+        'Broadcasts real-time messages along with client connection and disconnection events.',
+        'Created dedicated Tkinter interfaces for server monitoring, client messaging, and chat history.',
+      ],
+      repoUrl: 'https://github.com/Pathindu/Socket-Programming',
     },
     {
       id: 'algorithm-visualizer',
@@ -394,6 +412,8 @@ export const skillsSectionData: SkillsSectionData = {
         'MySQL',
         'SQLite',
         'REST APIs',
+        'Multithreading',
+        'Socket Programming (TCP/UDP)',
       ],
     },
     {
@@ -417,7 +437,7 @@ export const skillsSectionData: SkillsSectionData = {
         'Google Cloud TTS',
         'Local LLMs (Ollama)',
         'Natural Language Processing',
-        'Desktop UI (WinForms & Swing)',
+        'Desktop UI (WinForms, Swing, Tkinter)',
         '3D Modeling (Blender, Fusion 360)',
       ],
     },
