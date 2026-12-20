@@ -82,6 +82,41 @@
   --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Palette */
+  --bg-void: #f7f5fc;
+  --bg-surface: #ffffff;
+  --text-primary: #120d24;
+  --text-muted: #4c4666;
+  --accent-primary: #6d28d9;
+  --accent-primary-hover: #5b21b6;
+  --accent-secondary: #0e7490;
+  --accent-flare: #b45309;
+
+  /* Derived Surface, Border & Glow Tokens */
+  --surface-glass: rgba(255, 255, 255, 0.76);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --surface-card: rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(247, 245, 252, 0.86);
+
+  --border-glass: rgba(109, 40, 217, 0.18);
+  --border-hairline: rgba(18, 13, 36, 0.12);
+  --border-primary-hover: rgba(109, 40, 217, 0.45);
+  --border-secondary-subtle: rgba(14, 116, 144, 0.28);
+  --border-secondary-hover: rgba(14, 116, 144, 0.55);
+
+  /* Tints & Shadows */
+  --tint-primary: rgba(109, 40, 217, 0.1);
+  --tint-secondary: rgba(14, 116, 144, 0.1);
+  --tint-flare: rgba(180, 83, 9, 0.09);
+
+  --glow-primary: 0 10px 28px rgba(109, 40, 217, 0.22);
+  --glow-card-primary: 0 12px 30px rgba(63, 26, 127, 0.1);
+  --glow-card-secondary: 0 12px 30px rgba(14, 116, 144, 0.1);
+}
+
 /* ==========================================================================
    2. Base Reset & Accessibility
    ========================================================================== */
@@ -326,6 +361,37 @@ a:hover {
 
 .header-resume-link:hover {
   color: var(--accent-secondary);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  background: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-primary-hover);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--glow-card-primary);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
 }
 
 .header-cta-link {
@@ -1216,7 +1282,16 @@ a:hover {
   }
 
   .header-actions {
-    gap: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .theme-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .header-cta-link {
+    padding: 0.45rem 0.8rem;
   }
 
   .hero-actions {
@@ -1512,4 +1587,62 @@ a:hover {
   .about-reference-item:focus-within .about-reference-arrow {
     transform: none;
   }
+}
+
+/* ==========================================================================
+   13. Light Mode Component Overrides
+   ========================================================================== */
+
+:root[data-theme='light'] .blackhole-bg {
+  background: radial-gradient(
+    circle at center,
+    #f6f3fd 0%,
+    #ebe5f8 68%,
+    #dfd6f3 100%
+  );
+}
+
+:root[data-theme='light'] .header-cta-link,
+:root[data-theme='light'] .header-cta-link:hover,
+:root[data-theme='light'] .hero-primary-cta,
+:root[data-theme='light'] .hero-primary-cta:hover,
+:root[data-theme='light'] .footer-resume-link:hover {
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .project-type-badge {
+  color: #5b21b6;
+}
+
+:root[data-theme='light'] .project-type-solo,
+:root[data-theme='light'] .project-type-individual {
+  color: var(--accent-secondary);
+}
+
+:root[data-theme='light'] .project-date,
+:root[data-theme='light'] .project-role-badge,
+:root[data-theme='light'] .project-repo-link,
+:root[data-theme='light'] .skill-item,
+:root[data-theme='light'] .social-link {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme='light'] .project-card {
+  border-color: rgba(109, 40, 217, calc(0.18 + var(--card-focus, 0) * 0.3));
+  box-shadow: 0 12px 30px
+    rgba(63, 26, 127, calc(0.06 + var(--card-focus, 0) * 0.12));
+}
+
+:root[data-theme='light'] .project-card:hover {
+  border-color: var(--border-primary-hover);
+  box-shadow: var(--glow-card-primary);
+}
+
+:root[data-theme='light']
+  .about-reference-item.has-details:hover
+  .about-reference-label,
+:root[data-theme='light']
+  .about-reference-item.has-details:focus-within
+  .about-reference-label {
+  color: #f8fafc;
 }

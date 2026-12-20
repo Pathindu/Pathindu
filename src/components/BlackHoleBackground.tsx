@@ -1,9 +1,15 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { DEFAULT_CONFIG } from '../data/blackHoleConfig';
+import type { ThemeMode } from '../App';
+
+interface BlackHoleBackgroundProps {
+  theme: ThemeMode;
+}
 
 interface ParticleCoord {
   r: number;
+  u: number;
   theta: number;
   planeOffset: number;
   isLensed: boolean;
@@ -23,6 +29,33 @@ interface HawkingPulse {
   force: number;
   width: number;
   mesh: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
+}
+
+interface HoleThemePalette {
+  coreColor: string;
+  colorInner: string;
+  colorMid: string;
+  colorOuter: string;
+  blending: THREE.Blending;
+}
+
+function getThemePalette(isLight: boolean): HoleThemePalette {
+  if (isLight) {
+    return {
+      coreColor: DEFAULT_CONFIG.whiteHoleCoreColor,
+      colorInner: DEFAULT_CONFIG.whiteHoleColorInner,
+      colorMid: DEFAULT_CONFIG.whiteHoleColorMid,
+      colorOuter: DEFAULT_CONFIG.whiteHoleColorOuter,
+      blending: THREE.NormalBlending,
+    };
+  }
+  return {
+    coreColor: DEFAULT_CONFIG.coreColor,
+    colorInner: DEFAULT_CONFIG.colorInner,
+    colorMid: DEFAULT_CONFIG.colorMid,
+    colorOuter: DEFAULT_CONFIG.colorOuter,
+    blending: THREE.AdditiveBlending,
+  };
 }
 
 function createCircleTexture(): THREE.CanvasTexture | null {
@@ -67,7 +100,7 @@ function getPageScrollProgress(): number {
   return Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
 }
 
-export function BlackHoleBackground() {
+export function BlackHoleBackground({ theme }: BlackHoleBackgroundProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -75,6 +108,7 @@ export function BlackHoleBackground() {
     if (!container) return;
 
     const config = DEFAULT_CONFIG;
+    const currentPalette = getThemePalette(theme === 'light');
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -125,9 +159,11 @@ export function BlackHoleBackground() {
 
     applyCameraForScroll(currentScrollProgress);
 
-    // 1. Central Event Horizon
+    // 1. Central Event Horizon / White Hole Core
     const blackHoleGeo = new THREE.SphereGeometry(1, 64, 64);
-    const blackHoleMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const blackHoleMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(currentPalette.coreColor),
+    });
     const blackHole = new THREE.Mesh(blackHoleGeo, blackHoleMat);
     blackHole.scale.setScalar(config.blackHoleRadius);
     scene.add(blackHole);
@@ -141,7 +177,7 @@ export function BlackHoleBackground() {
       vertexColors: true,
       transparent: true,
       opacity: config.particleOpacity,
-      blending: THREE.AdditiveBlending,
+      blending: currentPalette.blending,
       depthWrite: false,
     });
 
@@ -151,7 +187,8 @@ export function BlackHoleBackground() {
       outerR: number,
       thickness: number,
       radialPower: number,
-      isLensed: boolean
+      isLensed: boolean,
+      palette: HoleThemePalette
     ) {
       const minR = Math.min(innerR, outerR);
       const maxR = Math.max(innerR, outerR);
@@ -161,9 +198,9 @@ export function BlackHoleBackground() {
       const colors = new Float32Array(count * 3);
       const coords: ParticleCoord[] = [];
 
-      const cInner = new THREE.Color(config.colorInner);
-      const cMid = new THREE.Color(config.colorMid);
-      const cOuter = new THREE.Color(config.colorOuter);
+      const cInner = new THREE.Color(palette.colorInner);
+      const cMid = new THREE.Color(palette.colorMid);
+      const cOuter = new THREE.Color(palette.colorOuter);
 
       for (let i = 0; i < count; i++) {
         const u = Math.pow(Math.random(), radialPower);
@@ -195,6 +232,7 @@ export function BlackHoleBackground() {
 
         coords.push({
           r,
+          u,
           theta,
           planeOffset,
           isLensed,
@@ -221,7 +259,8 @@ export function BlackHoleBackground() {
       config.diskOuterRadius,
       config.diskThickness,
       config.diskRadialPower,
-      false
+      false,
+      currentPalette
     );
     const lensedBuilt = buildParticleLayer(
       Math.round(config.lensedCount),
@@ -229,7 +268,8 @@ export function BlackHoleBackground() {
       config.lensedOuterRadius,
       config.lensedThickness,
       config.lensedRadialPower,
-      true
+      true,
+      currentPalette
     );
 
     const diskSystem = diskBuilt.points;
@@ -279,11 +319,11 @@ export function BlackHoleBackground() {
 
     function spawnHawkingPulse(origin: THREE.Vector3) {
       const mat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color(config.colorInner),
+        color: new THREE.Color(currentPalette.colorInner),
         transparent: true,
         opacity: 0.45,
         side: THREE.DoubleSide,
-        blending: THREE.AdditiveBlending,
+        blending: currentPalette.blending,
         depthWrite: false,
       });
       const ring = new THREE.Mesh(sharedPulseGeo, mat);
@@ -614,7 +654,7 @@ export function BlackHoleBackground() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [theme]);
 
   return <div ref={containerRef} className="blackhole-bg" aria-hidden="true" />;
 }

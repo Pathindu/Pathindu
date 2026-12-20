@@ -21,10 +21,17 @@ export interface BlackHoleConfig {
   baseSpeed: number;
   particleSize: number;
   particleOpacity: number;
+  /** Dark mode ("Black Hole") colors */
+  coreColor: string;
   colorInner: string;
   colorMid: string;
   colorOuter: string;
   colorMidStop: number;
+  /** Light mode ("White Hole") colors */
+  whiteHoleCoreColor: string;
+  whiteHoleColorInner: string;
+  whiteHoleColorMid: string;
+  whiteHoleColorOuter: string;
   cameraFov: number;
   /** Starting camera position at scroll top */
   cameraPosition: Vector3Config;
@@ -68,10 +75,15 @@ export const DEFAULT_CONFIG: BlackHoleConfig = {
   baseSpeed: 0.005,
   particleSize: 0.022,
   particleOpacity: 0.85,
+  coreColor: '#000000',
   colorInner: '#c494ff',
   colorMid: '#823bd8',
   colorOuter: '#3f1a7f',
   colorMidStop: 0.2,
+  whiteHoleCoreColor: '#efddffff',
+  whiteHoleColorInner: '#1b142f',
+  whiteHoleColorMid: '#3b1d7a',
+  whiteHoleColorOuter: '#8c73b8',
   cameraFov: 60,
   cameraPosition: {
     x: -0.4,
@@ -95,5 +107,5 @@ export const DEFAULT_CONFIG: BlackHoleConfig = {
   pulseForce: 0.045,
   pulseMaxRadius: 1.5,
   pulseSpeed: 0.045,
-  pulseWidth: 0.05,
+  pulseWidth: 2,
 };
