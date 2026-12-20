@@ -158,6 +158,108 @@ export interface AboutSectionData {
   references?: ReferenceLink[];
 }
 
+export type JourneyTabKey = 'experience' | 'education' | 'volunteering';
+
+export interface TimelineEntry {
+  /** Unique identifier used as React list key */
+  id: string;
+  /** Role title or academic degree */
+  title: string;
+  /** Company, university, or organization name */
+  organization: string;
+  /** Date range label (e.g., "2024 — PRESENT") */
+  period: string;
+  /** Optional muted line for specialization, location, or key highlights */
+  details?: string;
+}
+
+export interface JourneySectionData {
+  /** Anchor ID for the journey section */
+  id: string;
+  /** Small uppercase eyebrow label above the section heading */
+  eyebrow: string;
+  /** Section heading */
+  heading: string;
+  /** Accessible label for the tablist */
+  tabListAriaLabel: string;
+  /** Display labels for each timeline tab */
+  tabs: Record<JourneyTabKey, string>;
+  /** Work and leadership experience timeline entries */
+  experience: TimelineEntry[];
+  /** Academic education timeline entries */
+  education: TimelineEntry[];
+  /** Optional volunteering timeline entries (tab hides automatically when empty) */
+  volunteering: TimelineEntry[];
+}
+
+export type AchievementsTabKey = 'achievements' | 'certifications';
+
+export interface AchievementImage {
+  /** Image path (place files inside /public) or external URL */
+  src: string;
+  /** Accessible description of the image */
+  alt: string;
+}
+
+export interface AchievementItem {
+  /** Unique identifier used as React list key */
+  id: string;
+  /** Compact category pill text (e.g., "Achievement", "Award") */
+  badge: string;
+  /** Achievement title */
+  title: string;
+  /** Event or organization subtitle */
+  subtitle: string;
+  /** Date or year label */
+  date: string;
+  /** Optional event location */
+  location?: string;
+  /** Short description paragraph */
+  description: string;
+  /** Compact topic tags */
+  tags: string[];
+  /** One or more showcase images; carousel controls appear automatically when > 1 */
+  images: AchievementImage[];
+}
+
+export interface CertificationItem {
+  /** Unique identifier used as React list key */
+  id: string;
+  /** Certificate title */
+  title: string;
+  /** Issuing organization name */
+  issuer: string;
+  /** Preview image path (place files inside /public) or external URL */
+  imageUrl: string;
+  /** Accessible description for the certificate preview */
+  imageAlt: string;
+  /** Optional credential verification URL */
+  verifyUrl?: string;
+}
+
+export interface AchievementsSectionData {
+  /** Anchor ID for the achievements section */
+  id: string;
+  /** Small uppercase eyebrow label above the section heading */
+  eyebrow: string;
+  /** Section heading */
+  heading: string;
+  /** Accessible label for the tablist */
+  tabListAriaLabel: string;
+  /** Display labels for each showcase tab */
+  tabs: Record<AchievementsTabKey, string>;
+  /** Reusable UI labels for controls and links */
+  labels: {
+    previousImage: string;
+    nextImage: string;
+    verifyCertificate: string;
+  };
+  /** Featured achievements list */
+  achievements: AchievementItem[];
+  /** Featured certifications grid list */
+  certifications: CertificationItem[];
+}
+
 export interface SocialLinkItem {
   /** Platform or link display name (e.g., "GitHub", "LinkedIn") */
   label: string;
@@ -193,7 +295,7 @@ export const siteMeta: SiteMeta = {
   pageTitle: 'Pathindu Danadinu',
   fullName: 'Pathindu Danadinu',
   role: 'Computer Science Undergraduate - University of Kelaniya',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '',
   resumeFileName: 'Pathindu-Danadinu-Resume.pdf',
   email: 'pathindu01@gmail.com',
 };
@@ -205,6 +307,8 @@ export const navigationData: NavigationData = {
   links: [
     { label: 'Projects', href: '#projects' },
     { label: 'Skills', href: '#skills' },
+    { label: 'Journey', href: '#journey' },
+    { label: 'Achievements', href: '#achievements' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -531,6 +635,147 @@ export const contactFooterData: ContactFooterData = {
   copyrightSuffix: 'All rights reserved.',
 };
 
+/** Education, experience, and optional volunteering timeline data */
+export const journeySectionData: JourneySectionData = {
+  id: 'journey',
+  eyebrow: 'EDUCATION & EXPERIENCE',
+  heading: 'The journey so far.',
+  tabListAriaLabel: 'Education and experience categories',
+  tabs: {
+    experience: 'Experience',
+    education: 'Education',
+    volunteering: 'Volunteering',
+  },
+  experience: [
+    {
+      id: 'exp-fct-technologies',
+      title: 'Software Developer Contributor',
+      organization: 'FCT Technologies — University of Kelaniya',
+      period: '2025 — PRESENT',
+      details:
+        'Contributed to the Research Grant Management System (RGMS) and collaborative faculty software initiatives.',
+    },
+    {
+      id: 'exp-launch26-committee',
+      title: 'Organizing Committee Member',
+      organization: 'LAUNCH’26 — IEEE CS Student Branch Chapter, UoK',
+      period: '2025 — 2026',
+      details:
+        'Collaborated with the team to design and build the official LAUNCH’26 web page, while supporting event coordination for an inter-university innovation challenge.',
+    },
+    {
+      id: 'exp-focus-track-lead',
+      title: 'Project Team Lead',
+      organization: 'Academic Software Engineering Projects',
+      period: '2024 — 2025',
+      details:
+        'Led a 6-member engineering team delivering desktop and web systems with structured architecture and version-controlled workflows.',
+    },
+  ],
+  education: [
+    {
+      id: 'edu-uok-cs',
+      title: 'B.Sc. (Hons) in Computer Science',
+      organization: 'University of Kelaniya, Sri Lanka',
+      period: '2023 — PRESENT',
+      details:
+        'Specializing in Artificial Intelligence · Coursework in Machine Learning, Software Engineering, Algorithms, and Database Systems · Current GPA: 3.43/4.00',
+    },
+    {
+      id: 'edu-gce-al',
+      title: 'G.C.E. Advanced Level — Physical Science Stream',
+      organization: 'Mahinda Rajapaksha Collage - Homagama',
+      period: '2019 — 2022',
+      details:
+        'Combined Mathematics, Physics, and Chemistry · Qualified for national university Computer Science admission.',
+    },
+  ],
+  volunteering: [],
+};
+
+/** Achievements carousel and certifications showcase data */
+export const achievementsSectionData: AchievementsSectionData = {
+  id: 'achievements',
+  eyebrow: 'ACHIEVEMENTS',
+  heading: 'Moments worth remembering.',
+  tabListAriaLabel: 'Achievements and certifications categories',
+  tabs: {
+    achievements: 'Achievements',
+    certifications: 'Certifications',
+  },
+  labels: {
+    previousImage: 'Previous photo',
+    nextImage: 'Next photo',
+    verifyCertificate: 'Verify certificate',
+  },
+  achievements: [
+    // {
+    //   id: 'ach-hackathon-finalist',
+    //   badge: 'Achievement',
+    //   title: 'VoxVision — Assistive AI Showcase Finalist',
+    //   subtitle: 'Inter-University AI & Innovation Hackathon (Sample)',
+    //   date: 'March 2026',
+    //   location: 'University of Kelaniya',
+    //   description:
+    //     'Built and pitched VoxVision, an assistive web application combining FastAPI, Google Gemini, and Text-to-Speech to help visually impaired users read printed documents and identify currency notes independently.',
+    //   tags: ['Assistive AI', 'FastAPI', 'Google Gemini', 'Accessibility'],
+    //   images: [
+    //     {
+    //       src: '/achievement-placeholder-1.svg',
+    //       alt: 'VoxVision team showcase presentation placeholder photo 1',
+    //     },
+    //     {
+    //       src: '/achievement-placeholder-2.svg',
+    //       alt: 'VoxVision live demo session placeholder photo 2',
+    //     },
+    //   ],
+    // },
+    // {
+    //   id: 'ach-launch26-org',
+    //   badge: 'Award',
+    //   title: 'Community Leadership & Event Delivery Recognition',
+    //   subtitle: 'IEEE Computer Society Student Branch Chapter — UoK (Sample)',
+    //   date: 'January 2026',
+    //   location: 'Kelaniya, Sri Lanka',
+    //   description:
+    //     'Recognized for contributing to technical coordination and student community engagement across LAUNCH’26, FOSS Community workshops, and CSSA initiatives.',
+    //   tags: ['Leadership', 'IEEE CS', 'Community', 'Event Tech'],
+    //   images: [
+    //     {
+    //       src: '/achievement-placeholder-1.svg',
+    //       alt: 'IEEE Computer Society community recognition placeholder photo',
+    //     },
+    //   ],
+    // },
+  ],
+  certifications: [
+    // {
+    //   id: 'cert-ml-specialization',
+    //   title: 'Machine Learning Foundations & Applied AI (Sample)',
+    //   issuer: 'Coursera / Stanford Online',
+    //   imageUrl: '/certificate-placeholder.svg',
+    //   imageAlt: 'Preview of Machine Learning Foundations certificate',
+    //   verifyUrl: '',
+    // },
+    // {
+    //   id: 'cert-backend-apis',
+    //   title: 'RESTful API Design & Cloud Databases (Sample)',
+    //   issuer: 'Microsoft Learn / Azure',
+    //   imageUrl: '/certificate-placeholder.svg',
+    //   imageAlt: 'Preview of RESTful API Design & Cloud Databases certificate',
+    //   verifyUrl: 'https://example.com/verify/cloud-databases',
+    // },
+    // {
+    //   id: 'cert-fullstack-react',
+    //   title: 'Modern TypeScript & React Engineering (Sample)',
+    //   issuer: 'freeCodeCamp',
+    //   imageUrl: '/certificate-placeholder.svg',
+    //   imageAlt: 'Preview of Modern TypeScript & React Engineering certificate',
+    //   verifyUrl: 'https://example.com/verify/typescript-react',
+    // },
+  ],
+};
+
 /** Combined export for convenient single-object importing if preferred */
 export const portfolioData = {
   siteMeta,
@@ -538,6 +783,8 @@ export const portfolioData = {
   hero: heroData,
   projects: projectsSectionData,
   skills: skillsSectionData,
+  journey: journeySectionData,
+  achievements: achievementsSectionData,
   about: aboutSectionData,
   contactFooter: contactFooterData,
 };

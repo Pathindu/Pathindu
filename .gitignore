@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .vite
+artifacts
 
 # Editor directories and files
 .vscode/*
