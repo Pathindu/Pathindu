@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
   aboutSectionData,
+  achievementsSectionData,
   contactFooterData,
   heroData,
+  journeySectionData,
   navigationData,
   projectsSectionData,
   siteMeta,
@@ -12,6 +14,8 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
+import { JourneySection } from './components/JourneySection';
+import { AchievementsSection } from './components/AchievementsSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactFooter } from './components/ContactFooter';
 import { BlackHoleBackground } from './components/BlackHoleBackground';
@@ -78,6 +82,8 @@ export function App() {
           <HeroSection siteMeta={siteMeta} hero={heroData} />
           <ProjectsSection projects={projectsSectionData} />
           <SkillsSection skills={skillsSectionData} />
+          <JourneySection journey={journeySectionData} />
+          <AchievementsSection achievements={achievementsSectionData} />
           <AboutSection about={aboutSectionData} />
         </main>
 

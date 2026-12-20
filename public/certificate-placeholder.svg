@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Certificate preview placeholder">
+  <rect width="800" height="500" fill="#fbfaff" />
+  <rect x="28" y="28" width="744" height="444" rx="14" fill="none" stroke="#6d28d9" stroke-opacity="0.28" stroke-width="2" />
+  <rect x="44" y="44" width="712" height="412" rx="10" fill="none" stroke="#0e7490" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 6" />
+  <text x="400" y="138" text-anchor="middle" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="4">
+    CERTIFICATE OF COMPLETION
+  </text>
+  <rect x="240" y="172" width="320" height="14" rx="7" fill="#120d24" opacity="0.14" />
+  <rect x="190" y="210" width="420" height="22" rx="8" fill="#120d24" opacity="0.2" />
+  <rect x="260" y="254" width="280" height="12" rx="6" fill="#4c4666" opacity="0.18" />
+  <circle cx="400" cy="348" r="34" fill="rgba(109,40,217,0.1)" stroke="#6d28d9" stroke-width="2" />
+  <path d="M387 348 l9 9 18-20" fill="none" stroke="#0e7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="120" y="370" width="140" height="2" fill="#120d24" opacity="0.16" />
+  <rect x="540" y="370" width="140" height="2" fill="#120d24" opacity="0.16" />
+</svg>

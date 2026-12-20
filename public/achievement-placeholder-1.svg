@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Achievement showcase placeholder 1">
+  <defs>
+    <linearGradient id="ach1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e101d" />
+      <stop offset="55%" stop-color="#171535" />
+      <stop offset="100%" stop-color="#06070d" />
+    </linearGradient>
+    <radialGradient id="ach1-v" cx="25%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ach1-c" cx="78%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#ach1-bg)" />
+  <rect width="800" height="500" fill="url(#ach1-v)" />
+  <rect width="800" height="500" fill="url(#ach1-c)" />
+  <circle cx="400" cy="225" r="118" fill="none" stroke="#7c3aed" stroke-opacity="0.28" stroke-width="1.5" />
+  <circle cx="400" cy="225" r="82" fill="none" stroke="#06b6d4" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 8" />
+  <path d="M366 190 h68 v34 c0 22-15 38-34 42 c-19-4-34-20-34-42 z" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M366 198 h-16 c0 18 7 28 16 30 M434 198 h16 c0 18-7 28-16 30 M400 266 v20 M378 286 h44" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+  <text x="400" y="385" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3" opacity="0.85">
+    EVENT SHOWCASE — PHOTO 1
+  </text>
+  <text x="400" y="415" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13" opacity="0.75">
+    Replace with an achievement photo inside /public
+  </text>
+</svg>

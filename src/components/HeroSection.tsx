@@ -7,6 +7,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ siteMeta, hero }: HeroSectionProps) {
   const hasPortrait = Boolean(hero.portraitUrl?.trim());
+  const resumeUrl = siteMeta.resumeUrl?.trim();
 
   return (
     <section
@@ -27,13 +28,16 @@ export function HeroSection({ siteMeta, hero }: HeroSectionProps) {
             <a href={hero.primaryCta.href} className="hero-primary-cta">
               {hero.primaryCta.label}
             </a>
-            <a
-              href={siteMeta.resumeUrl}
-              download={siteMeta.resumeFileName}
-              className="hero-resume-link"
-            >
-              {hero.resumeCtaLabel}
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-resume-link"
+              >
+                {hero.resumeCtaLabel}
+              </a>
+            )}
           </div>
         </div>
 

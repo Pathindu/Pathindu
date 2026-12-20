@@ -7,6 +7,7 @@ interface ContactFooterProps {
 
 export function ContactFooter({ siteMeta, contactFooter }: ContactFooterProps) {
   const currentYear = new Date().getFullYear();
+  const resumeUrl = siteMeta.resumeUrl?.trim();
 
   return (
     <footer
@@ -48,13 +49,16 @@ export function ContactFooter({ siteMeta, contactFooter }: ContactFooterProps) {
               ))}
             </ul>
 
-            <a
-              href={siteMeta.resumeUrl}
-              download={siteMeta.resumeFileName}
-              className="footer-resume-link"
-            >
-              {contactFooter.resumeLabel}
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-resume-link"
+              >
+                {contactFooter.resumeLabel}
+              </a>
+            )}
           </div>
         </section>
 

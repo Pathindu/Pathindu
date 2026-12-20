@@ -15,6 +15,7 @@ export function Header({
   onToggleTheme,
 }: HeaderProps) {
   const isLight = theme === 'light';
+  const resumeUrl = siteMeta.resumeUrl?.trim();
 
   return (
     <header className="site-header" data-section="header">
@@ -36,13 +37,16 @@ export function Header({
         </nav>
 
         <div className="header-actions">
-          <a
-            href={siteMeta.resumeUrl}
-            download={siteMeta.resumeFileName}
-            className="header-resume-link"
-          >
-            {navigation.resumeLabel}
-          </a>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-resume-link"
+            >
+              {navigation.resumeLabel}
+            </a>
+          )}
           <button
             type="button"
             className="theme-toggle"
