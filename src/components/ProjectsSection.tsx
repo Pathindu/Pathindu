@@ -135,10 +135,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       const eased = raw * raw * (3 - 2 * raw);
 
       const scale = 0.94 + eased * 0.08;
-      const opacity = 0.72 + eased * 0.28;
 
       card.style.transform = `scale(${scale.toFixed(4)})`;
-      card.style.opacity = opacity.toFixed(4);
       card.style.setProperty('--card-focus', eased.toFixed(4));
       card.style.zIndex = eased > 0.5 ? '2' : '1';
     }

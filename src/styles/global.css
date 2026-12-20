@@ -13,9 +13,10 @@
   --text-primary: #f8fafc;
 
   /* Derived Surface, Border & Glow Tokens */
-  --surface-glass: rgba(14, 16, 29, 0.7);
-  --surface-glass-strong: rgba(14, 16, 29, 0.85);
-  --header-bg: rgba(6, 7, 13, 0.8);
+  --surface-glass: rgba(10, 12, 24, 0.78);
+  --surface-glass-strong: rgba(10, 12, 24, 0.94);
+  --surface-card: rgba(10, 12, 24, 0.9);
+  --header-bg: rgba(6, 7, 13, 0.85);
 
   --border-glass: rgba(124, 58, 237, 0.2);
   --border-hairline: rgba(148, 163, 184, 0.14);
@@ -154,7 +155,30 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
-/* Clean stacking context so an interactive canvas can sit behind at z-index: 0 later */
+/* Interactive Three.js Black Hole background fixed behind all page content */
+.blackhole-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at center,
+    #090d16 0%,
+    #020307 70%,
+    #000000 100%
+  );
+}
+
+.blackhole-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Clean stacking context so an interactive canvas sits behind at z-index: 0 */
 .portfolio-app {
   position: relative;
   z-index: 1;
@@ -349,6 +373,20 @@ a:hover {
   align-items: flex-start;
   gap: var(--space-4);
   min-width: 0;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glow-card-primary);
+  transition: border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.hero-content:hover {
+  border-color: var(--border-primary-hover);
+  box-shadow: var(--glow-primary);
 }
 
 .hero-portrait-frame {
@@ -535,25 +573,6 @@ a:hover {
 
 .projects-carousel-shell {
   position: relative;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 5%,
-    #000 95%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 5%,
-    #000 95%,
-    transparent 100%
-  );
-}
-
-.projects-carousel-single {
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
 .projects-carousel-viewport {
@@ -597,16 +616,16 @@ a:hover {
   flex-direction: column;
   gap: var(--space-5);
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
-  background: rgba(14, 16, 29, calc(0.68 + var(--card-focus, 0) * 0.18));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid
-    rgba(124, 58, 237, calc(0.18 + var(--card-focus, 0) * 0.4));
+    rgba(124, 58, 237, calc(0.24 + var(--card-focus, 0) * 0.36));
   border-radius: var(--radius-lg);
   box-shadow: 0 12px 32px
-    rgba(124, 58, 237, calc(var(--card-focus, 0) * 0.2));
+    rgba(124, 58, 237, calc(var(--card-focus, 0) * 0.22));
   transform-origin: center center;
-  will-change: transform, opacity;
+  will-change: transform;
   user-select: none;
 }
 
@@ -943,6 +962,20 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glow-card-primary);
+  transition: border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.about-bio:hover {
+  border-color: var(--border-primary-hover);
+  box-shadow: var(--glow-primary);
 }
 
 .about-paragraph {
@@ -1197,20 +1230,6 @@ a:hover {
 
   .projects-carousel-shell {
     margin-inline: calc(var(--container-px) * -1);
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 3%,
-      #000 97%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 3%,
-      #000 97%,
-      transparent 100%
-    );
   }
 
   .projects-carousel-viewport {

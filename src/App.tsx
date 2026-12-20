@@ -14,6 +14,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactFooter } from './components/ContactFooter';
+import { BlackHoleBackground } from './components/BlackHoleBackground';
 
 export function App() {
   useEffect(() => {
@@ -21,18 +22,21 @@ export function App() {
   }, []);
 
   return (
-    <div className="portfolio-app" data-section="app">
-      <Header siteMeta={siteMeta} navigation={navigationData} />
+    <>
+      <BlackHoleBackground />
+      <div className="portfolio-app" data-section="app">
+        <Header siteMeta={siteMeta} navigation={navigationData} />
 
-      <main className="portfolio-main" data-section="main">
-        <HeroSection siteMeta={siteMeta} hero={heroData} />
-        <ProjectsSection projects={projectsSectionData} />
-        <SkillsSection skills={skillsSectionData} />
-        <AboutSection about={aboutSectionData} />
-      </main>
+        <main className="portfolio-main" data-section="main">
+          <HeroSection siteMeta={siteMeta} hero={heroData} />
+          <ProjectsSection projects={projectsSectionData} />
+          <SkillsSection skills={skillsSectionData} />
+          <AboutSection about={aboutSectionData} />
+        </main>
 
-      <ContactFooter siteMeta={siteMeta} contactFooter={contactFooterData} />
-    </div>
+        <ContactFooter siteMeta={siteMeta} contactFooter={contactFooterData} />
+      </div>
+    </>
   );
 }
 
